@@ -5,11 +5,16 @@ pipeline{
         maven 'Maven3'
     }
 
+    parameters {
+        choice choices: ['test', 'dev', 'prod'], name: 'environment'
+    }
+
     stages{
         stage('build')
         {
             steps {
                 sh 'mvn clean package'
+                stash name: 'compiled-jar', includes: 'target/*.jar'
             }
         
 
@@ -20,6 +25,18 @@ pipeline{
             
                 }
                 }
+        }
+
+        stage('deploy')
+        {
+            when{
+                expression{ return params.environment == 'prod'}
+            }
+            steps {
+                unstash 'compiled-jar'
+                sh 'ls -l target/'
+                echo "Deploying version to ${params.environment}"
+            }
         }
 
         }
