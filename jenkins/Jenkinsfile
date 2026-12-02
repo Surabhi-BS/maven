@@ -57,7 +57,7 @@ pipeline{
 
         stage('Deploy to Nexus') {
             steps {
-                configFileProvider([configFile(fileId: 'maven-nexus-settings', variable: 'MAVEN_SETTINGS')]) {
+                configFileProvider([configFile(fileId: 'a55556aa-d1e0-46b9-8540-552e20218b87', variable: 'MAVEN_SETTINGS')]) {
                     sh 'mvn -s $MAVEN_SETTINGS clean deploy -DskipTests'
                 }
             }
