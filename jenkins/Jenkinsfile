@@ -27,6 +27,13 @@ pipeline{
                 }
         }
 
+        stage('trivy local filesystem') 
+        {
+            steps {
+                sh 'trivy fs .'
+            }
+        }
+
         stage('deploy')
         {
             when{
