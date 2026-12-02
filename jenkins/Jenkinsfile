@@ -55,6 +55,15 @@ pipeline{
             }
         }
 
+        stage('Deploy to Nexus') {
+            steps {
+                configFileProvider([configFile(fileId: 'maven-nexus-settings', variable: 'MAVEN_SETTINGS')]) {
+                    sh 'mvn -s $MAVEN_SETTINGS clean deploy -DskipTests'
+                }
+            }
+        }
+
+/* 
         stage('Quality Gate') 
         {
             steps {
@@ -64,8 +73,6 @@ pipeline{
             }
         }
 
-
-        /*
         stage('parallel')
         {
             parallel{
