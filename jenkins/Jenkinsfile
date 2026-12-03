@@ -5,6 +5,11 @@ pipeline{
         maven 'Maven3'
     }
 
+    environment {
+        IMAGE_NAME = "simple-java-maven-app"
+        IMAGE_TAG  = "${BUILD_NUMBER}"
+    }
+
     parameters {
         choice choices: ['test', 'dev', 'prod'], name: 'environment'
     }
@@ -63,6 +68,11 @@ pipeline{
             }
         }
 
+        stage('Build Docker Image') {
+            steps {
+                sh "docker build -f jenkins/Dockerfile -t ${IMAGE_NAME}:${IMAGE_TAG} ."
+            }
+        }
 /* 
         stage('Quality Gate') 
         {
